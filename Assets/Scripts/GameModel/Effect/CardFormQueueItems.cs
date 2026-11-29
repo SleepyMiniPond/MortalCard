@@ -1,9 +1,6 @@
 using System;
 using MortalGame.Exceptions;
-using System.Collections.Generic;
-using System.Linq;
 using MortalGame.GameData;
-using Optional;
 
 namespace MortalGame.GameModel
 {
@@ -42,7 +39,8 @@ namespace MortalGame.GameModel
                 _ => throw new UnsupportedInputTypeException(typeof(SelfTransformQueueItem), formOperation.GetType())
             };
 
-            if (!operationResult.IsSuccess)
+            if (!operationResult.IsSuccess ||
+                operationResult.BeforeCardDataId == operationResult.AfterCardDataId)
             {
                 return EffectResult.Empty;
             }
@@ -53,43 +51,12 @@ namespace MortalGame.GameModel
                 CardFormOperationStatus.Reverted => CardFormChangeCause.SelfTransformReverted,
                 _ => throw new InvalidSuccessfulCardFormStatusException(operationResult.Status)
             };
-            var source = new CardFormChangedSource(
+            var formChangedEvent = CardFormChangedDispatch.Enqueue(
+                new TriggerContext(Manager, new CardTrigger(Card), TimingAction),
                 Card,
-                operationResult.BeforeCardDataId,
-                operationResult.AfterCardDataId,
-                operationResult.TransformKey,
-                cause);
-            var formChangedContext = new TriggerContext(
-                Manager,
-                new CardTrigger(Card),
-                TimingAction) with
-            {
-                Action = new CardFormChangedAction(source)
-            };
-            var cardInfo = CardInfo.Create(Card, formChangedContext);
-
-            if (Card.TriggeredEffects.TryGetValue(
-                    CardTriggeredTiming.FormChanged,
-                    out var triggeredEffects))
-            {
-                queue.Enqueue(triggeredEffects
-                    .Where(conditionalEffect => conditionalEffect != null &&
-                        (conditionalEffect.Conditions ?? new List<ICondition>()).All(
-                            condition => condition != null && condition.Eval(formChangedContext)))
-                    .Where(conditionalEffect => conditionalEffect.Effect != null)
-                    .Select(conditionalEffect =>
-                    new CardTriggeredEffectQueueItem(
-                        formChangedContext,
-                        conditionalEffect.Effect)), EffectQueuePosition.Immediate);
-            }
-
-            var formChangedEvent = new CardFormChangedEvent(
-                Card.Identity,
-                operationResult.BeforeCardDataId,
-                operationResult.AfterCardDataId,
-                operationResult.TransformKey,
+                operationResult,
                 cause,
-                cardInfo);
+                queue);
             return new EffectResult(
                 Array.Empty<BaseResultAction>(),
                 new IGameEvent[] { formChangedEvent });
@@ -112,48 +79,50 @@ namespace MortalGame.GameModel
                 return EffectResult.Empty;
             }
 
-            var source = new CardFormChangedSource(
+            var formChangedEvent = CardFormChangedDispatch.Enqueue(
+                new TriggerContext(Manager, new CardTrigger(Card), TimingAction),
                 Card,
-                operationResult.BeforeCardDataId,
-                operationResult.AfterCardDataId,
-                operationResult.TransformKey,
-                CardFormChangeCause.OverrideRemoved);
-            var formChangedContext = new TriggerContext(
-                Manager,
-                new CardTrigger(Card),
-                TimingAction) with
-            {
-                Action = new CardFormChangedAction(source)
-            };
-            var cardInfo = CardInfo.Create(Card, formChangedContext);
-
-            if (Card.TriggeredEffects.TryGetValue(
-                    CardTriggeredTiming.FormChanged,
-                    out var triggeredEffects))
-            {
-                queue.Enqueue(triggeredEffects
-                    .Where(conditionalEffect => conditionalEffect != null &&
-                        (conditionalEffect.Conditions ?? new List<ICondition>()).All(
-                            condition => condition != null && condition.Eval(formChangedContext)))
-                    .Where(conditionalEffect => conditionalEffect.Effect != null)
-                    .Select(conditionalEffect =>
-                    new CardTriggeredEffectQueueItem(
-                        formChangedContext,
-                        conditionalEffect.Effect)), EffectQueuePosition.Immediate);
-            }
-
+                operationResult,
+                CardFormChangeCause.OverrideRemoved,
+                queue);
             return new EffectResult(
                 Array.Empty<BaseResultAction>(),
-                new IGameEvent[]
-                {
-                    new CardFormChangedEvent(
-                        Card.Identity,
-                        operationResult.BeforeCardDataId,
-                        operationResult.AfterCardDataId,
-                        operationResult.TransformKey,
-                        CardFormChangeCause.OverrideRemoved,
-                        cardInfo)
-                });
+                new IGameEvent[] { formChangedEvent });
+        }
+    }
+
+    internal static class CardFormChangedDispatch
+    {
+        internal static CardFormChangedEvent Enqueue(
+            TriggerContext context,
+            ICardEntity card,
+            CardFormOperationResult operation,
+            CardFormChangeCause cause,
+            IEffectQueueContext queue)
+        {
+            var source = new CardFormChangedSource(
+                card,
+                operation.BeforeCardDataId,
+                operation.AfterCardDataId,
+                operation.TransformKey,
+                cause);
+            var action = new CardFormChangedAction(source);
+            var formChangedContext = context with
+            {
+                Triggered = new CardTrigger(card),
+                Action = action
+            };
+            var cardInfo = CardInfo.Create(card, formChangedContext);
+            queue.Enqueue(
+                CardTriggeredEffectDispatch.CreateFormChangedItems(formChangedContext, card),
+                EffectQueuePosition.Immediate);
+            return new CardFormChangedEvent(
+                card.Identity,
+                operation.BeforeCardDataId,
+                operation.AfterCardDataId,
+                operation.TransformKey,
+                cause,
+                cardInfo);
         }
     }
 
