@@ -246,6 +246,9 @@ namespace MortalGame.GameView
                     case IncreaseDispositionEvent increaseDispositionEvent:
                         _IncreaseDispositionView(increaseDispositionEvent);
                         break;
+                    case DecreaseDispositionEvent decreaseDispositionEvent:
+                        _DecreaseDispositionView(decreaseDispositionEvent);
+                        break;
                     case HealthEvent healthEvent:
                         _updateHealthView(healthEvent);
                         break;
