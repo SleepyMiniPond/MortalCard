@@ -10,37 +10,14 @@
 
 ## 🚨 關鍵：工作前必讀
 
-### 必讀文件 - 必須先閱讀
-開始任何分析或文件工作之前，您必須先閱讀核心文件：
+### 必讀文件
 
-**[AI_WorkOutline.md](Document/AI_WorkOutline.md)** - AI 工作指南
-   - 📋 專案架構概覽
-   - 🎯 工作原則與流程  
-   - 📝 筆記命名規範
-   - ✅ 待辦追蹤系統
-
-**[Coding_Standards.md](Document/Coding_Standards.md)** - 編程規範指南
-   - 🛠️ 核心技術堆疊規範（UniTask、UniRx、Odin Inspector）
-   - 🏗️ 架構設計原則與三層資料架構
-   - 📝 命名規範與程式碼組織標準
-   - 🎮 卡牌遊戲特化規範
-
-**[SystemArchitecture.md](Document/SystemArchitecture.md)** - 專案架構總覽
-   - 🏗️ 五大核心系統架構關係
-   - 🔗 系統間協作與資料流向
-   - 📊 技術特色與設計原則
-   - 🎯 專案整體複雜度評估
-
-**[TODO.md](Document/TODO.md)** - 專案待辦事項 🔴 每次工作前請檢查進度
-   - 🔴 高優先架構改善項目
-   - 🟡 中優先功能補完
-   - 🟣 新功能需求與設計思路
-   - 📊 執行順序建議
+開始分析或修改前，先閱讀 [AI 工作指南](https://github.com/SleepyMiniPond/MortalCard/wiki/AI_WorkOutline)、[編程規範](https://github.com/SleepyMiniPond/MortalCard/wiki/Coding_Standards)與[系統架構](https://github.com/SleepyMiniPond/MortalCard/wiki/SystemArchitecture)。檢查 Git 狀態與[開放的 Issue](https://github.com/SleepyMiniPond/MortalCard/issues?q=is%3Aissue+is%3Aopen)，並從相關 Issue 接續工作。其他領域文件見 [Wiki 文件索引](https://github.com/SleepyMiniPond/MortalCard/wiki/AI_Notes_Index)。
 
 ## 專案背景
 
 ### Unity 卡牌遊戲 - MortalGame
-- **架構**：MVC 模式
+- **架構**：Model、View、Presenter 分工
 - **技術堆疊**：Unity C#、Option 模式、UniRx、Odin Inspector、Record 類型
 - **設計模式**：三層架構 (Data→Instance→Entity)
 
@@ -49,16 +26,13 @@
 ### 核心目錄結構
 ```
 MortalGame/
-├── Assets/Scripts/
-│   ├── GameModel/          # 核心遊戲邏輯層
-│   ├── GameView/           # 視覺呈現層
-│   ├── UI/                 # 使用者介面
-│   ├── GameData/           # 遊戲資料定義
-│   ├── Scene/              # 場景管理
-│   └── LevelMap/           # 關卡地圖系統
-└── Document/               # AI 文件系統
-    ├── AI_WorkOutline.md   
-    └── SystemArchitecture.md
+└── Assets/Scripts/
+    ├── GameModel/          # 核心遊戲邏輯層
+    ├── GameView/           # 視覺呈現層
+    ├── UI/                 # 使用者介面
+    ├── GameData/           # 遊戲資料定義
+    ├── Scene/              # 場景管理
+    └── LevelMap/           # 關卡地圖系統
 ```
 
 ### 主要技術特色
@@ -75,7 +49,7 @@ MortalGame/
 ## 📝 AI 草稿與記憶規則
 
 - 製作中的臨時設計、分析草稿、短期筆記請放在 `.agents/working/`
-- `.agents/working/` 不屬於正式專案文件，禁止混入 `Document/`
+- 正式系統文件維護於 GitHub Wiki，任務進度維護於 GitHub Issues。
 - `.agents/working/` 內容不需要永久留存，也不應納入 git
 - 長期協作偏好與 AI 工作記憶請記錄在 `.agents/memory.md`
 
@@ -88,22 +62,13 @@ MortalGame/
 
 ---
 
-## 🪜 工作計畫逐步執行與跨對話續接
+## 🪜 Issue 進度與跨對話續接
 
-- 當工作計畫 Markdown 已建立，且使用者要求一次進行一個步驟時，只處理目前步驟，不自行提前實作下一步。
-- 每次交付目前步驟時，必須明確回報「目前完成第 N 個工作，下一步是第 N+1 個工作」，並同時列出驗證結果與待確認事項。
-- AI 實作與驗證完成後，先將該步驟標示為「待使用者確認」；只有使用者確認該步驟 OK、可以繼續後，才立刻在工作計畫中改為「已完成」，並將下一步更新為「進行中」或「待開始」。
-- 工作途中發現額外問題，或因使用者檢查與提問衍生出新的工作內容時：若不是目前步驟內可直接完成的小修正，必須盡快記錄到工作計畫，寫明內容、插入順序、歸屬範圍與狀態，不能只留在對話紀錄中。
-- 新增工作若會影響原有編號或順序，應同步更新後續步驟編號與「下一步」摘要，避免新對話依過時順序接手。
-- 每次開始新對話時，以工作計畫中的狀態、最近完成項目、目前步驟、下一步與新增工作紀錄為接手基準；不得只依前次聊天記憶推測進度。
-
-### 閱讀器與工作進度
-
-- 草稿與工作計畫維持放在 `.agents/working/`；`.agents/working/目前工作.md` 只索引目前使用的草稿與計畫，不複製各計畫的進度。
-- 每次推進實作、完成驗證或收到使用者確認後，立即更新原工作計畫的狀態、最近完成、目前步驟、下一步、驗證結果與待確認事項，再回報進度。
-- 原計畫是進度的唯一來源；閱讀器唯讀查閱 Document 與目前工作索引，顯示實際步驟，不以點閱或檔案日期判定完成。
-- 工作結束或暫停後移出目前工作索引；有逐步確認要求時，仍依上述「待使用者確認 → 使用者確認 → 已完成」流程處理。
-- Document 不需為閱讀器新增欄位、改寫格式或執行快照同步；讀取及呈現的適配由閱讀器處理。
+- GitHub Issue 是任務進度的唯一來源。每次推進、完成驗證或收到使用者確認後，更新對應 Issue 的狀態、最近完成、目前步驟、下一步、驗證結果與待確認事項，再回報進度。
+- 使用者要求逐步執行時，只處理目前步驟。交付時回報「目前完成第 N 個工作，下一步是第 N+1 個工作」，附驗證結果與待確認事項。
+- AI 完成實作與驗證後先標示「待使用者確認」。收到確認後才標為「已完成」、推進下一步，或於整項驗收完成後關閉 Issue。
+- 獨立的衍生工作另開 Issue，互相連結並說明範圍與插入順序。步驟順序有變動時，同步修正目前步驟與下一步。
+- 新對話從相關 Issue 的狀態、驗證結果與待確認事項續接。臨時草稿可留在本機，必要決策與進度記錄於 Issue。
 
 ---
 
@@ -121,6 +86,6 @@ MortalGame/
 
 ---
 
-**系統版本**：v1.5
-**最後更新**：2026-08-29
+**系統版本**：v1.6
+**最後更新**：2026-11-29
 **維護狀態**：🟢 活躍

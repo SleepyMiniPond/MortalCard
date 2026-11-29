@@ -1,24 +1,24 @@
 # AI 工作記憶
 
-> 最後更新：2026-11-28
+> 最後更新：2026-11-29
 
 ## 文件與草稿偏好
 
 - 使用者偏好將「製作中的設計草稿、分析草稿、短期工作筆記」與正式專案文件分離。
-- 臨時草稿請放在 `.agents/working/`，不要放進 `Document/`。
+- 臨時草稿放在 `.agents/working/`。
 - `.agents/working/` 的內容不需要永久留存，也不應納入 git。
-- `Document/` 只放正式、值得長期維護的專案文件。
+- 正式系統文件維護於 GitHub Wiki。
 - 若需要讓未來 AI 也知道長期協作偏好，優先更新本檔與 `AGENTS.md`。
 
 ## 例外與診斷偏好
 
-- 2026-11-28：使用者明確要求，後續自訂錯誤須先重用或定義專門 Exception，不再於業務腳本直接建立標準 Exception 並附帶自訂字串。實際規則、標準例外保留界線與領域收納方式以 Document/Coding_Standards.md「例外與診斷」為唯一規範來源。
+- 2026-11-28：使用者明確要求，後續自訂錯誤須先重用或定義專門 Exception，不再於業務腳本直接建立標準 Exception 並附帶自訂字串。實際規則、標準例外保留界線與領域收納方式以 [編程規範的例外與診斷](https://github.com/SleepyMiniPond/MortalCard/wiki/Coding_Standards#例外與診斷)為規範來源。
 
 ## 程式與測試命名偏好
 
 - 2026-11-14：遊戲機制的程式型別採中性領域命名；溝通時借用的遊戲風味範例（例如卡札克斯藥水）不應直接成為系統型別名稱。
 
-- 正式程式與測試的檔名、類別名稱與 namespace 應描述領域行為，不使用 `T-xxx`、工作包或切片編號作為名稱；任務編號只保留在 TODO、工作計畫與追蹤文件。
+- 正式程式與測試的檔名、類別名稱與 namespace 應描述領域行為，不使用 `T-xxx`、工作包或切片編號作為名稱；任務編號保留在 Issue、工作計畫與歷史紀錄。
 
 ## Git 工作偏好
 
@@ -29,25 +29,24 @@
 
 ## 工作計畫與對話銜接偏好
 
-- 2026-11-13：使用本機唯讀閱讀器查看 Document 與目前草稿／計畫；不為閱讀器維護第二份進度或要求 Document 同步快照。
-- `.agents/working/目前工作.md` 只索引當前檔案；每次推進、驗證或使用者確認後，先更新原計畫中的最近完成、目前步驟、下一步、狀態、驗證與待確認事項，使閱讀器呈現相同資訊。
-- 閱讀器文案直接描述資訊與操作，不使用情緒標語；內文 18px，輔助資訊至少 16px。
+- 工作進度維護於 GitHub Issues。草稿保留在本機。
+- 推進或驗證後更新對應 Issue 的最近完成、目前步驟、下一步、狀態、驗證與待確認事項。
 
 - 工作計畫 Markdown 已產出後，若使用者要求一次一個步驟，AI 應只處理目前步驟。
 - 每次交付要明確說明「目前完成第 N 個工作，下一步是第 N+1 個工作」。
-- AI 完成實作與驗證時先記為「待使用者確認」；使用者確認 OK 後，才立即在計畫中標示「已完成」並推進下一步狀態。
-- 檢查或討論中衍生的額外工作，若不是目前步驟內的直接修正，應盡快加入工作計畫，記錄內容、順序、歸屬與狀態，不可只存在聊天內容。
-- 新增工作若改變既有順序，需同步調整步驟編號與下一步摘要。新對話應以工作計畫的最近完成項目、目前步驟、下一步與新增工作紀錄續接。
+- AI 完成實作與驗證時先記為「待使用者確認」；使用者確認 OK 後，才立即在 Issue 標示「已完成」並推進下一步狀態。
+- 檢查或討論中衍生的額外工作，若不是目前步驟內的直接修正，應盡快建立或更新相關 Issue，記錄內容、順序、歸屬與狀態，不可只存在聊天內容。
+- 新增工作若改變既有順序，需同步調整步驟編號與下一步摘要。新對話應以對應 Issue 的最近完成項目、目前步驟、下一步與新增工作紀錄續接。
 
 ## 目前工作脈絡
 
-- 目前任務狀態以 Document/TODO.md 與 .agents/working/目前工作.md 指向的原計畫為準，不在長期記憶複製進度。
+- 目前任務狀態以 GitHub Issues 為準，不在長期記憶複製進度。
 - 早期 asmdef／測試基礎的下一步建議已屬歷史，不可當成目前排期。
 
 ## Unity 驗證偏好
 
 - 2026-11-14：使用者肯定由 AI 批次製作單一功能測試卡，交由使用者直接 Play 驗收的方式。未來每項任務最後驗收時依功能評估是否適用，適合就主動準備最小測試卡／資產與可用入口，無須使用者花時間手動製卡；不要求每個任務一律製卡。
-- 測試數值以容易觀察為主，不考慮平衡與正式效果敘述；資產獨立、可整包刪除，提供預期與異常判準。驗收後清除臨時資產，保留正式修正與回歸測試，不只加 ignore。完整流程見 Document/GameData_Asset_Guidelines.md「臨時功能驗收資產」。
+- 測試數值以容易觀察為主，不考慮平衡與正式效果敘述；資產獨立、可整包刪除，提供預期與異常判準。驗收後清除臨時資產，保留正式修正與回歸測試，不只加 ignore。完整流程見 [臨時功能驗收資產](https://github.com/SleepyMiniPond/MortalCard/wiki/GameData_Asset_Guidelines#臨時功能驗收資產)。
 - 本專案需要 Unity 驗證、AssetDatabase refresh、編譯檢查或 EditMode/PlayMode 測試時，優先使用 Unity MCP，連到使用者已開啟的 Unity Editor。
 - 若原生 MCP tool 沒有直接暴露，改用 `unity-mcp-cli run-tool ...` 呼叫 MCP，例如 `unity-mcp-cli run-tool tests-run --input-file <json>`。
 - 不要優先使用 Unity `-batchmode` 開第二個 Editor；本專案常態會有 Unity Editor 開著，batchmode 容易被 project lock 擋住。
@@ -94,5 +93,5 @@
 - 流程進度優先透過 UniTask、await 與函式串接表達，避免用多個 bool 或手動 enum 記錄執行位置。必要的輸入防重入或真正共享狀態可保留；並行流程須管理取消、例外傳遞並等待清理。
 - 控制 UI Panel 的 Presenter 使用 IUniTaskPresenter，以明確的按鈕 Event 與 EventHandler 表達操作、子面板等待及結束；不要改成按鈕 callback 設定旗標後逐幀輪詢。
 - 面板 Presenter 專注單一 Panel；多步驟選取等上層流程放在另外持有 Presenter 的流程類別。文字警告使用獨立 Popup Panel／Presenter，不借用選卡面板。
-- 2026-11-26：使用者要求 State＋Session 固定為專案大部分 Panel 的預設架構。Open 接收唯讀響應式顯示狀態，回傳包含操作 Observable 的 IDisposable Session，Presenter 以 using 持有；View 於 Session.Dispose 集中清理。固定內容不需空 State，既有面板逐步遷移，不要求通用基底。正式規範集中於 Document/Presenter.md「Panel 的 State 與 Session 慣例」，取代先前公開 Button、逐卡 callback 與 finally Close 的面板偏好。
+- 2026-11-26：使用者要求 State＋Session 固定為專案大部分 Panel 的預設架構。Open 接收唯讀響應式顯示狀態，回傳包含操作 Observable 的 IDisposable Session，Presenter 以 using 持有；View 於 Session.Dispose 集中清理。固定內容不需空 State，既有面板逐步遷移，不要求通用基底。正式規範集中於 [Panel 的 State 與 Session 慣例](https://github.com/SleepyMiniPond/MortalCard/wiki/Presenter#panel-的-state-與-session-慣例)，取代先前公開 Button、逐卡 callback 與 finally Close 的面板偏好。
 - 不為測試的同步按鈕操作在共用 IUniTaskPresenter 增加 onStarted callback，測試應在 Run 啟動後模擬輸入。

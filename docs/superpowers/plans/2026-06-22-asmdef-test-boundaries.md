@@ -10,7 +10,7 @@
 
 > **狀態：✅ 已完成（2026-06-22）**
 >
-> 現行程序集已經過 T-007 模組拆分，見 [系統架構](../../../Document/SystemArchitecture.md)。
+> 現行程序集已經過 T-007 模組拆分，見 [系統架構](https://github.com/SleepyMiniPond/MortalCard/wiki/SystemArchitecture)。
 > 本文件是歷史實作計畫，不是目前待辦。四套 asmdef 已建立並持續存在；實際的
 > `rootNamespace`、references 與測試程序集設定以 `Assets/` 下現行 JSON 為準，後續若要拆分
 > Runtime 模組，請另建新的工作計畫。
