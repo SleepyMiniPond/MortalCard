@@ -1,6 +1,4 @@
-using System;
 using MortalGame.Exceptions;
-using System.Collections.Generic;
 using System.Linq;
 
 namespace MortalGame.GameModel
@@ -39,24 +37,12 @@ namespace MortalGame.GameModel
 
             if (operationResult.BeforeCardDataId != operationResult.AfterCardDataId)
             {
-                var source = new CardFormChangedSource(
+                events.Add(CardFormChangedDispatch.Enqueue(
+                    context,
                     applyCommand.Target,
-                    operationResult.BeforeCardDataId,
-                    operationResult.AfterCardDataId,
-                    operationResult.TransformKey,
-                    CardFormChangeCause.OverrideApplied);
-                var formChangedContext = context with
-                {
-                    Triggered = new CardTrigger(applyCommand.Target),
-                    Action = new CardFormChangedAction(source)
-                };
-                events.Add(new CardFormChangedEvent(
-                    applyCommand.Target.Identity,
-                    operationResult.BeforeCardDataId,
-                    operationResult.AfterCardDataId,
-                    operationResult.TransformKey,
+                    operationResult,
                     CardFormChangeCause.OverrideApplied,
-                    CardInfo.Create(applyCommand.Target, formChangedContext)));
+                    queue));
             }
 
             return new CommandApplyResult(

@@ -48,6 +48,14 @@ namespace MortalGame.GameModel
             return _CreateItems(cardContext, card, timing);
         }
 
+        internal static IReadOnlyList<EffectQueueItem> CreateFormChangedItems(
+            TriggerContext context,
+            ICardEntity card)
+        {
+            // 形態入口已建立 CardFormChangedAction，保留其前後形態與原始反應來源。
+            return _CreateItems(context, card, CardTriggeredTiming.FormChanged);
+        }
+
         private static IReadOnlyList<EffectQueueItem> _CreateItems(
             TriggerContext cardContext,
             ICardEntity card,
