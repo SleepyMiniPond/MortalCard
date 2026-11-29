@@ -16,7 +16,10 @@ namespace MortalGame.Presenter
         private AllPlayerScriptable _allPlayerScriptable;
 
         [SerializeField]
-        private ExcelDatas _excelDatasScriptable;
+        private DispositionSettings _dispositionSettings;
+
+        [SerializeField]
+        private LocalizationData _localizationData;
 
         public CardData[] AllCards => _gameContentCatalog.CardAssets
             .Select(asset => asset.CardData)
@@ -34,60 +37,12 @@ namespace MortalGame.Presenter
         public EnemyData[] AllEnemies => _allPlayerScriptable.EnemyObjects.Select(p => p.Enemy).ToArray();
 
         public DispositionData[] DispositionSettings()
-        {
-            return _excelDatasScriptable.Disposition
-                .Select(row => new DispositionData(
-                    row.Id,
-                    row.Range,
-                    row.RecoverEnergyPoint,
-                    row.DrawCardCount
-                ))
-                .ToArray();
-        }
+            => _dispositionSettings.ToData();
 
         public IReadOnlyDictionary<LocalizeTitleInfoType, IReadOnlyDictionary<string, LocalizeTitleInfoData>> LocalizeTitleInfoSetting()
-        {
-            return new Dictionary<LocalizeTitleInfoType, IReadOnlyDictionary<string, LocalizeTitleInfoData>>
-        {
-            {
-                LocalizeTitleInfoType.Player,
-                ParseTable(_excelDatasScriptable.LocalizePlayer)
-            },
-            {
-                LocalizeTitleInfoType.Card,
-                ParseTable(_excelDatasScriptable.LocalizeCard)
-            },
-            {
-                LocalizeTitleInfoType.CardBuff,
-                ParseTable(_excelDatasScriptable.LocalizeCardBuff)
-            },
-            {
-                LocalizeTitleInfoType.PlayerBuff,
-                ParseTable(_excelDatasScriptable.LocalizePlayerBuff)
-            },
-            {
-                LocalizeTitleInfoType.KeyWord,
-                ParseTable(_excelDatasScriptable.LocalizeKeyWord)
-            },
-        };
-
-            Dictionary<string, LocalizeTitleInfoData> ParseTable(List<LocalizeExcelTitleData> datas)
-                => datas.ToDictionary(d => d.Id, d => new LocalizeTitleInfoData(d.Title, d.Info));
-        }
+            => _localizationData.TitleInfoSettings();
 
         public IReadOnlyDictionary<LocalizeInfoType, IReadOnlyDictionary<string, LocalizeInfoData>> LocalizeInfoSetting()
-        {
-            return new Dictionary<LocalizeInfoType, IReadOnlyDictionary<string, LocalizeInfoData>>
-        {
-            {
-                LocalizeInfoType.UI,
-                ParseTable(_excelDatasScriptable.LocalizeUI)
-            },
-        };
-
-            Dictionary<string, LocalizeInfoData> ParseTable(List<LocalizeExcelData> datas)
-                => datas.ToDictionary(d => d.Id, d => new LocalizeInfoData(d.Info));
-        }
+            => _localizationData.InfoSettings();
     }
-
 }

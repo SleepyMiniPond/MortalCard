@@ -5,7 +5,6 @@
     "MortalGame.UI",
     "UniRx",
     "UniTask",
-    "ExcelImporter",
     "Unity.TextMeshPro",
     "UnityEngine.UI",
     "Unity.VisualScripting.Core"

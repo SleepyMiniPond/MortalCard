@@ -2,40 +2,17 @@
 %TAG !u! tag:unity3d.com,2011:
 --- !u!114 &11400000
 MonoBehaviour:
-  m_ObjectHideFlags: 8
+  m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 585e4428be72b86419a6c1d36d2f645e, type: 3}
-  m_Name: ExcelDatas
+  m_Script: {fileID: 11500000, guid: c40802cfcf71af3499c8fedde7fd09e4, type: 3}
+  m_Name: LocalizationData
   m_EditorClassIdentifier: 
-  Constant:
-  - Id: version
-    Value: 1.0.2
-  Disposition:
-  - Id: Coward
-    Range: 2
-    RecoverEnergyPoint: 4
-    DrawCardCount: 7
-  - Id: Cautious
-    Range: 2
-    RecoverEnergyPoint: 4
-    DrawCardCount: 6
-  - Id: Moderate
-    Range: 3
-    RecoverEnergyPoint: 5
-    DrawCardCount: 5
-  - Id: Brave
-    Range: 2
-    RecoverEnergyPoint: 6
-    DrawCardCount: 4
-  - Id: Reckless
-    Range: 2
-    RecoverEnergyPoint: 7
-    DrawCardCount: 4
+  LocaleCode: zh-TW
   LocalizeCard:
   - Id: Attack
     Title: "\u653B\u64CA"
@@ -107,6 +84,42 @@ MonoBehaviour:
   - Id: Recycle
     Title: "\u56DE\u624B"
     Info: "\u6253\u51FA\u5F8C\u7ACB\u523B\u5F9E\u68C4\u724C\u5806\u56DE\u5230\u624B\u4E0A"
+  LocalizePlayerBuff:
+  - Id: ComboAttack
+    Title: "\u9023\u64CA"
+    Info: "\u5C64\u6578 : {:level}\n\u672C\u56DE\u5408\u9023\u7E8C2\u6B21\u4EE5\u4E0A\u6253\u51FA\u6345\u4EBA/\u7D55\u62DB\u6642\uFF0C\u6345\u4EBA/\u7D55\u62DB\u7684\u50B7\u5BB3\u589E\u52A0
+      {:level}+\u9023\u64CA\u6578{:combo}"
+  - Id: CounterAttack
+    Title: "\u53CD\u64CA"
+    Info: "\u5C64\u6578 : {:level}\n\u53D7\u5230\u6575\u65B9\u6253\u51FA\u5361\u724C\u7684\u50B7\u5BB3\u5F8C\uFF0C\u5C0D\u767C\u52D5\u8005\u9020\u6210
+      {:level} \u9EDE\u6548\u679C\u50B7\u5BB3"
+  - Id: FollowAttack
+    Title: "\u8FFD\u64CA"
+    Info: "\u5C64\u6578 : {:level}\n\u6253\u51FA\u5634\u653B/\u6697\u5668/\u7D55\u62DB\u9020\u6210\u50B7\u5BB3\u5F8C\uFF0C\u5411\u6307\u5B9A\u55AE\u4F4D\u9020\u6210\u8FFD\u52A0\u50B7\u5BB3
+      {:level}"
+  - Id: FullAttack
+    Title: "\u91CD\u64CA"
+    Info: "\u5C64\u6578 : {:level}\n\u6253\u51FA\u8017\u76E1\u6C23\u529B\u7684\u5361\u724C\u6642\uFF0C\u653B\u64CA\u589E\u52A0
+      {:level}"
+  - Id: Poison
+    Title: "\u4E2D\u6BD2"
+    Info: "\u5C64\u6578 : {:level}\n\u81EA\u8EAB\u884C\u52D5\u7D50\u675F\u6642\u53D7\u5230\u50B7\u5BB3
+      {:level}"
+  - Id: Palsy
+    Title: "\u9EBB\u75FA"
+    Info: "\u5C64\u6578 : {:level}\n\u81EA\u8EAB\u884C\u52D5\u958B\u59CB\u6642\u5C01\u9396\u96A8\u6A5F
+      {:level} \u5F35\u624B\u724C"
+  - Id: QuickAttack
+    Title: "\u8FC5\u64CA"
+    Info: "\u5C64\u6578 : {:level}\n\u6253\u51FA\u6700\u53F3\u5074\u7684\u6345\u4EBA/\u6697\u5668/\u7D55\u62DB\u5F8C\uFF0C\u6700\u53F3\u5074\u624B\u724C\u7684\u6578\u503C\u63D0\u5347
+      {:level}"
+  LocalizePlayer:
+  - Id: player
+    Title: "\u8D99\u6D3B"
+    Info: "\u8D99\u6D3B"
+  - Id: e01
+    Title: "\u8DEF\u4EBA\u4FE0"
+    Info: "\u8DEF\u4EBA\u4FE0"
   LocalizeKeyWord:
   - Id: Attack
     Title: "\u6345\u4EBA"
@@ -189,42 +202,9 @@ MonoBehaviour:
   - Id: FormChanged
     Title: "\u5F62\u614B\u8B8A\u66F4"
     Info: "\u5361\u724C\u7684\u6709\u6548\u5F62\u614B\u6539\u8B8A\u6642\u89F8\u767C\uFF0C\u5305\u542B\u81EA\u8EAB\u8B8A\u5F62\u3001\u9084\u539F\u8207\u5916\u90E8\u5F62\u614B\u8986\u5BEB\u3002"
-  LocalizePlayerBuff:
-  - Id: ComboAttack
-    Title: "\u9023\u64CA"
-    Info: "\u5C64\u6578 : {:level}\n\u672C\u56DE\u5408\u9023\u7E8C2\u6B21\u4EE5\u4E0A\u6253\u51FA\u6345\u4EBA/\u7D55\u62DB\u6642\uFF0C\u6345\u4EBA/\u7D55\u62DB\u7684\u50B7\u5BB3\u589E\u52A0
-      {:level}+\u9023\u64CA\u6578{:combo}"
-  - Id: CounterAttack
-    Title: "\u53CD\u64CA"
-    Info: "\u5C64\u6578 : {:level}\n\u53D7\u5230\u6575\u65B9\u6253\u51FA\u5361\u724C\u7684\u50B7\u5BB3\u5F8C\uFF0C\u5C0D\u767C\u52D5\u8005\u9020\u6210
-      {:level} \u9EDE\u6548\u679C\u50B7\u5BB3"
-  - Id: FollowAttack
-    Title: "\u8FFD\u64CA"
-    Info: "\u5C64\u6578 : {:level}\n\u6253\u51FA\u5634\u653B/\u6697\u5668/\u7D55\u62DB\u9020\u6210\u50B7\u5BB3\u5F8C\uFF0C\u5411\u6307\u5B9A\u55AE\u4F4D\u9020\u6210\u8FFD\u52A0\u50B7\u5BB3
-      {:level}"
-  - Id: FullAttack
-    Title: "\u91CD\u64CA"
-    Info: "\u5C64\u6578 : {:level}\n\u6253\u51FA\u8017\u76E1\u6C23\u529B\u7684\u5361\u724C\u6642\uFF0C\u653B\u64CA\u589E\u52A0
-      {:level}"
-  - Id: Poison
-    Title: "\u4E2D\u6BD2"
-    Info: "\u5C64\u6578 : {:level}\n\u81EA\u8EAB\u884C\u52D5\u7D50\u675F\u6642\u53D7\u5230\u50B7\u5BB3
-      {:level}"
-  - Id: Palsy
-    Title: "\u9EBB\u75FA"
-    Info: "\u5C64\u6578 : {:level}\n\u81EA\u8EAB\u884C\u52D5\u958B\u59CB\u6642\u5C01\u9396\u96A8\u6A5F
-      {:level} \u5F35\u624B\u724C"
-  - Id: QuickAttack
-    Title: "\u8FC5\u64CA"
-    Info: "\u5C64\u6578 : {:level}\n\u6253\u51FA\u6700\u53F3\u5074\u7684\u6345\u4EBA/\u6697\u5668/\u7D55\u62DB\u5F8C\uFF0C\u6700\u53F3\u5074\u624B\u724C\u7684\u6578\u503C\u63D0\u5347
-      {:level}"
-  LocalizePlayer:
-  - Id: player
-    Title: "\u8D99\u6D3B"
-    Info: "\u8D99\u6D3B"
-  - Id: e01
-    Title: "\u8DEF\u4EBA\u4FE0"
-    Info: "\u8DEF\u4EBA\u4FE0"
+  - Id: InitialPriority
+    Title: "\u512A\u5148"
+    Info: "\u7B2C\u4E00\u56DE\u5408\u62BD\u724C\u6642\uFF0C\u6703\u512A\u5148\u62BD\u5230\u624B\u4E0A"
   LocalizeUI:
   - Id: Deck
     Info: '{0}'

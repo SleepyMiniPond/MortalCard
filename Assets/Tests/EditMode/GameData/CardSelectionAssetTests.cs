@@ -142,22 +142,22 @@ namespace MortalGame.Tests
         {
             _WithCard((card, catalog) =>
             {
-                var localization = ScriptableObject.CreateInstance<ExcelDatas>();
+                var localization = ScriptableObject.CreateInstance<LocalizationData>();
                 try
                 {
-                    localization.LocalizeUI = new List<LocalizeExcelData>();
-                    localization.LocalizeCardBuff = new List<LocalizeExcelTitleData>();
-                    localization.LocalizePlayerBuff = new List<LocalizeExcelTitleData>();
-                    localization.LocalizePlayer = new List<LocalizeExcelTitleData>();
-                    localization.LocalizeKeyWord = new List<LocalizeExcelTitleData>();
-                    localization.LocalizeCard = new List<LocalizeExcelTitleData>
+                    localization.LocalizeUI = new List<LocalizationInfoEntry>();
+                    localization.LocalizeCardBuff = new List<LocalizationTitleEntry>();
+                    localization.LocalizePlayerBuff = new List<LocalizationTitleEntry>();
+                    localization.LocalizePlayer = new List<LocalizationTitleEntry>();
+                    localization.LocalizeKeyWord = new List<LocalizationTitleEntry>();
+                    localization.LocalizeCard = new List<LocalizationTitleEntry>
                     {
                         new() { Id = card.Data.ID, Title = "測試卡片", Info = "測試說明" }
                     };
                     var group = _Group("first");
                     card.Data.SubSelects.Add(group);
                     Assert.That(ValidationTestMessages.Of(GameDataValidator.ValidateLocalization(catalog, localization, Array.Empty<PlayerData>())), Is.Empty);
-                    localization.LocalizeUI.Add(new LocalizeExcelData
+                    localization.LocalizeUI.Add(new LocalizationInfoEntry
                     {
                         Id = $"CardSelection.{card.Data.ID}.{group.Id}", Info = "選擇第一張卡片"
                     });

@@ -157,7 +157,7 @@ namespace MortalGame.Tests
         {
             _WithCatalog((card, template, catalog) =>
             {
-                var localization = ScriptableObject.CreateInstance<ExcelDatas>();
+                var localization = ScriptableObject.CreateInstance<LocalizationData>();
                 try
                 {
                     localization.LocalizeUI = new();
@@ -172,7 +172,7 @@ namespace MortalGame.Tests
                     localization.LocalizeKeyWord = new();
                     Assert.That(ValidationTestMessages.Of(GameDataValidator.ValidateLocalization(catalog, localization, Array.Empty<PlayerData>())),
                         Has.Some.Contains("CardEffectOption.DescriptionKey"));
-                    localization.LocalizeUI.Add(new LocalizeExcelData { Id = "Composition.Draw", Info = "抽牌" });
+                    localization.LocalizeUI.Add(new LocalizationInfoEntry { Id = "Composition.Draw", Info = "抽牌" });
                     Assert.That(ValidationTestMessages.Of(GameDataValidator.ValidateLocalization(catalog, localization, Array.Empty<PlayerData>())), Is.Empty);
                 }
                 finally { UnityEngine.Object.DestroyImmediate(localization); }

@@ -104,7 +104,7 @@ namespace MortalGame.Editor
 
         public static IReadOnlyList<ValidationIssue> ValidateLocalization(
             GameContentCatalog catalog,
-            ExcelDatas localizationData,
+            LocalizationData localizationData,
             IEnumerable<PlayerData> playerDatas)
         {
             if (catalog == null)
@@ -113,37 +113,40 @@ namespace MortalGame.Editor
                 return new[] { new ValidationIssue.MissingLocalizationData() };
 
             var errors = new List<ValidationIssue>();
+            if (string.IsNullOrWhiteSpace(localizationData.LocaleCode))
+                errors.Add(new ValidationIssue.MissingLocalizationLocale());
+            _ValidateDisplayedLocalization(catalog, localizationData, errors);
             var cardKeys = _ValidateTitleInfoTable(
                 localizationData.LocalizeCard,
-                nameof(ExcelDatas.LocalizeCard),
+                nameof(LocalizationData.LocalizeCard),
                 true,
                 errors);
             var cardBuffKeys = _ValidateTitleInfoTable(
                 localizationData.LocalizeCardBuff,
-                nameof(ExcelDatas.LocalizeCardBuff),
+                nameof(LocalizationData.LocalizeCardBuff),
                 true,
                 errors);
             var playerBuffKeys = _ValidateTitleInfoTable(
                 localizationData.LocalizePlayerBuff,
-                nameof(ExcelDatas.LocalizePlayerBuff),
+                nameof(LocalizationData.LocalizePlayerBuff),
                 true,
                 errors);
             var playerKeys = _ValidateTitleInfoTable(
                 localizationData.LocalizePlayer,
-                nameof(ExcelDatas.LocalizePlayer),
+                nameof(LocalizationData.LocalizePlayer),
                 true,
                 errors);
             _ValidateTitleInfoTable(
                 localizationData.LocalizeKeyWord,
-                nameof(ExcelDatas.LocalizeKeyWord),
+                nameof(LocalizationData.LocalizeKeyWord),
                 false,
                 errors);
             _ValidateInfoTable(
                 localizationData.LocalizeUI,
-                nameof(ExcelDatas.LocalizeUI),
+                nameof(LocalizationData.LocalizeUI),
                 errors);
 
-            var uiKeys = (localizationData.LocalizeUI ?? new List<LocalizeExcelData>())
+            var uiKeys = (localizationData.LocalizeUI ?? new List<LocalizationInfoEntry>())
                 .Where(row => row != null).Select(row => row.Id).ToHashSet();
             foreach (var asset in catalog.CardAssets.Where(asset => asset != null))
                 _ValidateCompositionDescriptions(asset.CardData, localizationData, errors);
@@ -151,7 +154,7 @@ namespace MortalGame.Editor
                 _ValidateLocalizationKeys(
                     SerializedDataGraphUtility.Find<CardEffectOption>(asset.CardData)
                         .Select(option => (option.DescriptionKey, $"CardData[{asset.CardData?.ID}] 的 CardEffectOption.DescriptionKey")),
-                    uiKeys, nameof(ExcelDatas.LocalizeUI), errors);
+                    uiKeys, nameof(LocalizationData.LocalizeUI), errors);
 
             _ValidateLocalizationKeys(
                 catalog.CardAssets
@@ -160,7 +163,7 @@ namespace MortalGame.Editor
                         asset.CardData.ID,
                         $"{AssetDatabase.GetAssetPath(asset)} / CardData[{asset.CardData.ID}]")),
                 cardKeys,
-                nameof(ExcelDatas.LocalizeCard),
+                nameof(LocalizationData.LocalizeCard),
                 errors);
             _ValidateLocalizationKeys(
                 catalog.CardBuffAssets
@@ -169,7 +172,7 @@ namespace MortalGame.Editor
                         asset.Data.ID,
                         $"{AssetDatabase.GetAssetPath(asset)} / CardBuffData[{asset.Data.ID}]")),
                 cardBuffKeys,
-                nameof(ExcelDatas.LocalizeCardBuff),
+                nameof(LocalizationData.LocalizeCardBuff),
                 errors);
             _ValidateLocalizationKeys(
                 catalog.PlayerBuffAssets
@@ -178,7 +181,7 @@ namespace MortalGame.Editor
                         asset.Data.ID,
                         $"{AssetDatabase.GetAssetPath(asset)} / PlayerBuffData[{asset.Data.ID}]")),
                 playerBuffKeys,
-                nameof(ExcelDatas.LocalizePlayerBuff),
+                nameof(LocalizationData.LocalizePlayerBuff),
                 errors);
             _ValidateLocalizationKeys(
                 (playerDatas ?? Enumerable.Empty<PlayerData>())
@@ -187,7 +190,7 @@ namespace MortalGame.Editor
                         data.NameKey,
                         $"PlayerData[{data.ID}].NameKey")),
                 playerKeys,
-                nameof(ExcelDatas.LocalizePlayer),
+                nameof(LocalizationData.LocalizePlayer),
                 errors);
 
             return errors.Distinct(ValidationIssueMessageComparer.Instance).ToArray();
@@ -1249,7 +1252,7 @@ namespace MortalGame.Editor
         private static IReadOnlyList<ValidationIssue> _ValidateContentIntegrity(
             GameContentCatalog catalog)
         {
-            var localizationData = AssetDatabase.LoadAssetAtPath<ExcelDatas>(
+            var localizationData = AssetDatabase.LoadAssetAtPath<LocalizationData>(
                 ProjectAssetPaths.GameContent.LocalizationData);
             var playerDatas = EditorAssetUtility.FindAssets<AllyScriptable>(
                     ProjectAssetPaths.GameContent.SearchFolders)
@@ -1263,6 +1266,8 @@ namespace MortalGame.Editor
             return ValidateNestedContent(catalog)
                 .Concat(_ValidateReferenceIds(catalog))
                 .Concat(ValidateLocalization(catalog, localizationData, playerDatas))
+                .Concat(ValidateInterfaceLocalization(localizationData))
+                .Concat(ValidateDispositionLocalization(localizationData, AssetDatabase.LoadAssetAtPath<DispositionSettings>(ProjectAssetPaths.GameContent.DispositionSettings)))
                 .Distinct(ValidationIssueMessageComparer.Instance)
                 .ToArray();
         }
@@ -1932,7 +1937,7 @@ namespace MortalGame.Editor
         }
 
         private static HashSet<string> _ValidateTitleInfoTable(
-            IReadOnlyList<LocalizeExcelTitleData> rows,
+            IReadOnlyList<LocalizationTitleEntry> rows,
             string tableName,
             bool requireInfo,
             ICollection<ValidationIssue> errors)
@@ -1976,7 +1981,7 @@ namespace MortalGame.Editor
         }
 
         private static void _ValidateInfoTable(
-            IReadOnlyList<LocalizeExcelData> rows,
+            IReadOnlyList<LocalizationInfoEntry> rows,
             string tableName,
             ICollection<ValidationIssue> errors)
         {
