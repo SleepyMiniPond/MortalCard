@@ -210,7 +210,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _gameContentCatalog: {fileID: 11400000, guid: 5745cc7fefcf4f54cb121fcd98b55de0, type: 2}
   _allPlayerScriptable: {fileID: 11400000, guid: 19bc02b7a7132174891674a2395803e1, type: 2}
-  _excelDatasScriptable: {fileID: 11400000, guid: 6cfaf229c8576d047b73984f4849082f, type: 2}
+  _dispositionSettings: {fileID: 11400000, guid: 4210b3a85bedf764e910f76efd51d8af, type: 2}
+  _localizationData: {fileID: 11400000, guid: 89b2b587766620d4a9ea368ac9774d6a, type: 2}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

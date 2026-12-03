@@ -14,7 +14,7 @@ namespace MortalGame.Editor
 
         public sealed record MissingLocalizationData : ValidationIssue
         {
-            public override string Message => "ExcelDatas 為空，無法驗證 Localization";
+            public override string Message => "LocalizationData 為空，無法驗證 Localization";
         }
 
         public sealed record MissingCatalogForCoverage : ValidationIssue
@@ -69,37 +69,37 @@ namespace MortalGame.Editor
 
         public sealed record MissingLocalizationTable(string TableName) : ValidationIssue
         {
-            public override string Message => $"ExcelDatas.{TableName} 為空";
+            public override string Message => $"LocalizationData.{TableName} 為空";
         }
 
         public sealed record NullLocalizationRow(string TableName, int Index) : ValidationIssue
         {
-            public override string Message => $"ExcelDatas.{TableName}[{Index}] 為空";
+            public override string Message => $"LocalizationData.{TableName}[{Index}] 為空";
         }
 
         public sealed record EmptyLocalizationId(string TableName, int Index) : ValidationIssue
         {
-            public override string Message => $"ExcelDatas.{TableName}[{Index}].Id 為空";
+            public override string Message => $"LocalizationData.{TableName}[{Index}].Id 為空";
         }
 
         public sealed record EmptyLocalizationTitle(string TableName, int Index) : ValidationIssue
         {
-            public override string Message => $"ExcelDatas.{TableName}[{Index}].Title 為空";
+            public override string Message => $"LocalizationData.{TableName}[{Index}].Title 為空";
         }
 
         public sealed record EmptyLocalizationInfo(string TableName, int Index) : ValidationIssue
         {
-            public override string Message => $"ExcelDatas.{TableName}[{Index}].Info 為空";
+            public override string Message => $"LocalizationData.{TableName}[{Index}].Info 為空";
         }
 
         public sealed record DuplicateLocalizationId(string TableName, string DuplicateId) : ValidationIssue
         {
-            public override string Message => $"ExcelDatas.{TableName} 的 Id 重複：{DuplicateId}";
+            public override string Message => $"LocalizationData.{TableName} 的 Id 重複：{DuplicateId}";
         }
 
         public sealed record MissingLocalizationKey(string Context, string TableName) : ValidationIssue
         {
-            public override string Message => $"{Context} 在 ExcelDatas.{TableName} 找不到 Localization Key";
+            public override string Message => $"{Context} 在 LocalizationData.{TableName} 找不到 Localization Key";
         }
 
         public sealed record NullCatalogAsset(string CollectionName, int Index) : ValidationIssue

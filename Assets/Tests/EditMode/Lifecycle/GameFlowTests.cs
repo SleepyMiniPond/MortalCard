@@ -49,18 +49,13 @@ namespace MortalGame.Tests
             };
             players.AllyObject = ally;
             players.EnemyObjects = new[] { enemy };
-            var excel = _Create<ExcelDatas>();
-            excel.Disposition = new() { new DispositionExcelData { Id = "flow-disposition", Range = 10 } };
-            excel.LocalizeCard = new();
-            excel.LocalizeCardBuff = new();
-            excel.LocalizeKeyWord = new();
-            excel.LocalizePlayerBuff = new();
-            excel.LocalizePlayer = new();
-            excel.LocalizeUI = new();
+            var disposition = _Create<DispositionSettings>();
+            disposition.Entries.Add(new DispositionEntry { Id = "flow-disposition", Range = 10 });
             var serialized = new SerializedObject(loader);
             serialized.FindProperty("_gameContentCatalog").objectReferenceValue = catalog;
             serialized.FindProperty("_allPlayerScriptable").objectReferenceValue = players;
-            serialized.FindProperty("_excelDatasScriptable").objectReferenceValue = excel;
+            serialized.FindProperty("_dispositionSettings").objectReferenceValue = disposition;
+            serialized.FindProperty("_localizationData").objectReferenceValue = _Create<LocalizationData>();
             serialized.ApplyModifiedPropertiesWithoutUndo();
             _context = new Context(loader);
         }

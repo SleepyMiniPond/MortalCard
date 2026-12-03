@@ -822,7 +822,7 @@ namespace MortalGame.Tests
             var catalog = ScriptableObject.CreateInstance<GameContentCatalog>();
             var card = ScriptableObject.CreateInstance<StandardCardDataScriptable>();
             var cardBuff = ScriptableObject.CreateInstance<CardBuffScriptable>();
-            var localizationData = ScriptableObject.CreateInstance<ExcelDatas>();
+            var localizationData = ScriptableObject.CreateInstance<LocalizationData>();
 
             try
             {
@@ -831,16 +831,16 @@ namespace MortalGame.Tests
                 _SetCatalogArray(catalog, "_cardAssets", card);
                 _SetCatalogArray(catalog, "_cardBuffAssets", cardBuff);
 
-                localizationData.LocalizeCard = new List<LocalizeExcelTitleData>
+                localizationData.LocalizeCard = new List<LocalizationTitleEntry>
                 {
                     _CreateTitleInfoRow("duplicate"),
                     _CreateTitleInfoRow("duplicate")
                 };
-                localizationData.LocalizeCardBuff = new List<LocalizeExcelTitleData>();
-                localizationData.LocalizePlayerBuff = new List<LocalizeExcelTitleData>();
-                localizationData.LocalizePlayer = new List<LocalizeExcelTitleData>();
-                localizationData.LocalizeKeyWord = new List<LocalizeExcelTitleData>();
-                localizationData.LocalizeUI = new List<LocalizeExcelData>();
+                localizationData.LocalizeCardBuff = new List<LocalizationTitleEntry>();
+                localizationData.LocalizePlayerBuff = new List<LocalizationTitleEntry>();
+                localizationData.LocalizePlayer = new List<LocalizationTitleEntry>();
+                localizationData.LocalizeKeyWord = new List<LocalizationTitleEntry>();
+                localizationData.LocalizeUI = new List<LocalizationInfoEntry>();
 
                 var errors = ValidationTestMessages.Of(GameDataValidator.ValidateLocalization(
                     catalog,
@@ -1011,9 +1011,9 @@ namespace MortalGame.Tests
             }
         }
 
-        private static LocalizeExcelTitleData _CreateTitleInfoRow(string id)
+        private static LocalizationTitleEntry _CreateTitleInfoRow(string id)
         {
-            return new LocalizeExcelTitleData
+            return new LocalizationTitleEntry
             {
                 Id = id,
                 Title = "標題",

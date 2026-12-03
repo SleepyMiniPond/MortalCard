@@ -92,7 +92,7 @@ namespace MortalGame.Editor
             }
         }
 
-        private static void _ValidateCompositionDescriptions(CardData card, ExcelDatas localization, ICollection<ValidationIssue> errors)
+        private static void _ValidateCompositionDescriptions(CardData card, LocalizationData localization, ICollection<ValidationIssue> errors)
         {
             var texts = (localization.LocalizeUI ?? new()).Where(row => row != null && !string.IsNullOrWhiteSpace(row.Id))
                 .GroupBy(row => row.Id).ToDictionary(group => group.Key, group => group.First().Info);

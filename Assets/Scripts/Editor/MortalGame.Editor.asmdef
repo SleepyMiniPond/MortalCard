@@ -2,7 +2,8 @@
   "name": "MortalGame.Editor",
   "rootNamespace": "MortalGame.Editor",
   "references": [
-    "MortalGame.Runtime"
+    "MortalGame.Runtime",
+    "MortalGame.GameView"
   ],
   "includePlatforms": [
     "Editor"

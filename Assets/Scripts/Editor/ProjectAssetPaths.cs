@@ -25,7 +25,9 @@ namespace MortalGame.Editor
             public const string CardBuffFolder =
                 ScriptableObjectsRoot + "/CardBuff";
             public const string LocalizationData =
-                ScriptableObjectsRoot + "/ExcelDatas.asset";
+                ScriptableObjectsRoot + "/LocalizationData.asset";
+            public const string DispositionSettings =
+                ScriptableObjectsRoot + "/DispositionSettings.asset";
 
             public static IReadOnlyList<string> SearchFolders { get; } =
                 Array.AsReadOnly(new[] { ScriptableObjectsRoot });
