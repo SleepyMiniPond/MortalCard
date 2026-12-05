@@ -51,7 +51,7 @@ namespace MortalGame.GameModel
 
             return this with
             {
-                CurrentHealth = completion.CurrentHealth,
+                CurrentHealth = Math.Min(Math.Max(0, MaxHealth), Math.Max(0, completion.CurrentHealth)),
                 CurrentDisposition = completion.CurrentDisposition,
                 CurrentEnergy = MaxEnergy,
                 Deck = updatedDeck

@@ -53,6 +53,13 @@ namespace MortalGame.GameView
             _energyBarView.SetEnergy(ally.CurrentEnergy, ally.MaxEnergy);
         }
 
+        public void UpdateResources(EnergyInfo energy, CharacterHealthInfo health)
+        {
+            _energyBarView.SetEnergy(energy.CurrentEnergy, energy.MaxEnergy);
+            _healthBarView.SetHealth(health.Hp, health.MaxHp);
+            _healthBarView.SetShield(health.Shield);
+        }
+
         public void UpdateEnergy(LoseEnergyEvent loseEnergyEvent)
         {
             _energyBarView.SetEnergy(loseEnergyEvent.Info.CurrentEnergy, loseEnergyEvent.Info.MaxEnergy);

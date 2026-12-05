@@ -1,4 +1,5 @@
 using Rayark.Mast;
+using Optional;
 using MortalGame.GameData;
 using UnityEngine;
 
@@ -9,15 +10,19 @@ namespace MortalGame.GameModel
     {
         CharacterBuffProperty Property { get; }
 
-        int Eval(IGameplayModel gameWatcher, ITriggeredSource triggerSource);
+        Option<int> Eval(TriggerContext triggerContext);
     }
 
     public class MaxHealthPropertyCharacterBuffEntity : ICharacterBuffPropertyEntity
     {
         public CharacterBuffProperty Property => CharacterBuffProperty.MaxHealth;
 
-        public MaxHealthPropertyCharacterBuffEntity() { }
-        public int Eval(IGameplayModel gameWatcher, ITriggeredSource triggerSource) => 0;
+        private readonly IIntegerValue _value;
+
+        public MaxHealthPropertyCharacterBuffEntity(IIntegerValue value) => _value = value;
+
+        public Option<int> Eval(TriggerContext triggerContext)
+            => _value.Eval(triggerContext with { Action = new CharacterBuffPropertyLookAction(this) });
     }
 
     public class MaxEnergyPropertyCharacterBuffEntity : ICharacterBuffPropertyEntity
@@ -25,7 +30,8 @@ namespace MortalGame.GameModel
         public CharacterBuffProperty Property => CharacterBuffProperty.MaxEnergy;
 
         public MaxEnergyPropertyCharacterBuffEntity() { }
-        public int Eval(IGameplayModel gameWatcher, ITriggeredSource triggerSource) => 0;
+        // 舊資產的相容占位，不參與任何資源公式。
+        public Option<int> Eval(TriggerContext triggerContext) => 0.Some();
     }
 
 }

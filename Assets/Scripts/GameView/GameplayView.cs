@@ -313,6 +313,19 @@ namespace MortalGame.GameView
 
         private void _UpdateGeneralInfo(GeneralUpdateEvent updateEvent)
         {
+            updateEvent.Resources.MatchSome(resources =>
+            {
+                var health = resources.Characters.First(character => character.CharacterIdentity == resources.MainCharacterIdentity);
+                switch (resources.Faction)
+                {
+                    case Faction.Ally:
+                        _allyInfoView.UpdateResources(resources.Energy, health);
+                        break;
+                    case Faction.Enemy:
+                        _enemyInfoView.UpdateResources(resources.Energy, health);
+                        break;
+                }
+            });
             foreach (var playerBuffInfo in updateEvent.PlayerBuffInfos)
             {
                 _gameViewModel.UpdatePlayerBuffInfo(playerBuffInfo);

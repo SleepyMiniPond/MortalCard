@@ -54,6 +54,12 @@ namespace MortalGame.GameModel
         public IActionSource Source => SystemSource.Instance;
     };
 
+    public record CharacterBuffPropertyLookAction(ICharacterBuffPropertyEntity Property) : IActionUnit
+    {
+        public GameTiming Timing => GameTiming.None;
+        public IActionSource Source => SystemSource.Instance;
+    };
+
     public record CardTriggeredTimingAction(
         ICardEntity Card,
         CardTriggeredTiming TriggeredTiming,

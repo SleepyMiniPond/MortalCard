@@ -16,7 +16,7 @@ namespace MortalGame.GameView
 
         public void SetEnergy(int energy, int maxEnergy)
         {
-            _image.fillAmount = (float)energy / maxEnergy;
+            _image.fillAmount = maxEnergy > 0 ? (float)energy / maxEnergy : 0f;
             _energyText.text = energy.ToString();
             _maxEnergyText.text = maxEnergy.ToString();
         }
