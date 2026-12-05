@@ -108,11 +108,19 @@ namespace MortalGame.GameModel
         CardFormChangeCause Cause,
         CardInfo CardInfo) : IGameEvent;
 
+    public record CharacterHealthInfo(Guid CharacterIdentity, int Hp, int Shield, int MaxHp);
+
+    public record PlayerResourceInfo(
+        Faction Faction, EnergyInfo Energy, Guid MainCharacterIdentity,
+        IReadOnlyList<CharacterHealthInfo> Characters);
+
     public record GeneralUpdateEvent(
         IReadOnlyList<PlayerBuffInfo> PlayerBuffInfos,
         IReadOnlyList<CharacterBuffInfo> CharacterBuffInfos,
         IReadOnlyList<CardInfo> CardInfos) : IGameEvent
     {
+        public Option<PlayerResourceInfo> Resources { get; init; }
+
         public GeneralUpdateEvent(
             IEnumerable<PlayerBuffInfo> playerBuffInfos,
             IEnumerable<CharacterBuffInfo> characterBuffInfos,

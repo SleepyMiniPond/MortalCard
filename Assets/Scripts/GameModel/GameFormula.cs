@@ -9,6 +9,48 @@ namespace MortalGame.GameModel
 
     public static class GameFormula
     {
+        public static Option<int> MaxEnergy(TriggerContext context, IPlayerEntity player)
+            => _ResourceMaximum(context, player, PlayerBuffProperty.MaxEnergy,
+                player.EnergyManager.BaseMaxEnergy).Map(value => Math.Max(0, value));
+
+        public static Option<int> MaxHealth(
+            TriggerContext context, IPlayerEntity player, ICharacterEntity character)
+        {
+            var maximum = _ResourceMaximum(context, player, PlayerBuffProperty.MaxHealth,
+                character.HealthManager.BaseMaxHp);
+            foreach (var buff in character.BuffManager.Buffs)
+            {
+                if (buff.IsExpired()) continue;
+                var propertyContext = context with { Triggered = new CharacterBuffTrigger(character, buff) };
+                foreach (var property in buff.Properties)
+                {
+                    if (property.Property != CharacterBuffProperty.MaxHealth) continue;
+                    maximum = maximum.Combine(property.Eval(propertyContext))
+                        .FlatMap(values => GameplayIntegerMath.Add(values.Item1, values.Item2));
+                }
+            }
+            return maximum.Map(value => Math.Max(0, value));
+        }
+
+        private static Option<int> _ResourceMaximum(
+            TriggerContext context, IPlayerEntity player, PlayerBuffProperty propertyType, int baseMaximum)
+        {
+            var maximum = baseMaximum.Some();
+            foreach (var buff in player.BuffManager.Buffs)
+            {
+                if (buff.IsExpired()) continue;
+                var propertyContext = context with { Triggered = new PlayerBuffTrigger(player, buff) };
+                foreach (var property in buff.Properties)
+                {
+                    if (property.Property != propertyType || property is not IPlayerBuffIntegerPropertyEntity integer)
+                        continue;
+                    maximum = maximum.Combine(integer.Eval(propertyContext))
+                        .FlatMap(values => GameplayIntegerMath.Add(values.Item1, values.Item2));
+                }
+            }
+            return maximum;
+        }
+
         public static Option<int> NormalDamagePoint(TriggerContext triggerContext, int rawDamagePoint)
         {
             var actionAddition = _GetAttributeAddition(triggerContext, EffectAttributeAdditionType.NormalDamageAddition, PlayerBuffProperty.NormalDamageAddition);
