@@ -75,19 +75,36 @@ namespace MortalGame.GameModel
         {
             var updatedPlayerBuffInfos = _buffManager
                 .Update(triggerContext, this)
-                .Select(buff => buff.ToInfo(triggerContext.Model));
+                .Select(buff => buff.ToInfo(triggerContext.Model)).ToList();
 
             var updatedCharacterBuffInfos = _characters
                 .SelectMany(character => character.BuffManager.Update(triggerContext, character))
-                .Select(buff => buff.ToInfo(triggerContext.Model));
+                .Select(buff => buff.ToInfo(triggerContext.Model)).ToList();
+
+            // 壽命與 Session 更新後先求出本方全部上限，再一次套用，避免角色間讀到半套新狀態。
+            // 動態 Value 每次觀察 Action 求值一次；缺值時保留該資源原本的有效上限。
+            var maxEnergy = GameFormula.MaxEnergy(triggerContext, this);
+            var maxHealth = _characters
+                .Select(character => (Character: character, Maximum: GameFormula.MaxHealth(triggerContext, this, character)))
+                .ToArray();
+            var resourcesChanged = false;
+            maxEnergy.MatchSome(maximum => resourcesChanged |= _energyManager.SetMaxEnergy(maximum));
+            foreach (var entry in maxHealth)
+                entry.Maximum.MatchSome(maximum => resourcesChanged |= entry.Character.HealthManager.SetMaxHp(maximum));
+
+            var resources = resourcesChanged
+                ? new PlayerResourceInfo(Faction, EnergyManager.ToInfo(), MainCharacter.Identity,
+                    _characters.Select(character => new CharacterHealthInfo(character.Identity,
+                        character.CurrentHealth, character.CurrentShield, character.MaxHealth)).ToArray()).Some()
+                : Option.None<PlayerResourceInfo>();
 
             var updatedCardInfos = _cardManager
                 .Update(triggerContext)
                 .Select(card => card.ToInfo(triggerContext.Model));
             return new GeneralUpdateEvent(
-                updatedPlayerBuffInfos.ToList(),
-                updatedCharacterBuffInfos.ToList(),
-                updatedCardInfos.ToList());
+                updatedPlayerBuffInfos,
+                updatedCharacterBuffInfos,
+                updatedCardInfos.ToList()) { Resources = resources };
         }
     }
 

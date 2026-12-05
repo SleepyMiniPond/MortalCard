@@ -8,6 +8,8 @@ namespace MortalGame.GameModel
     {
         int Energy { get; }
         int MaxEnergy { get; }
+        int BaseMaxEnergy { get; }
+        bool SetMaxEnergy(int maximum);
         GainEnergyResult RecoverEnergy(int amount);
         LoseEnergyResult ConsumeEnergy(int amount);
         GainEnergyResult GainEnergy(int amount);
@@ -20,18 +22,29 @@ namespace MortalGame.GameModel
     public class EnergyManager : IEnergyManager
     {
         private int _energy;
-        private readonly int _maxEnergy;
+        private int _maxEnergy;
 
         public int Energy => _energy;
         public int MaxEnergy => _maxEnergy;
+        public int BaseMaxEnergy { get; }
 
         public EnergyManager(int energy, int maxEnergy)
         {
             _maxEnergy = Math.Max(0, maxEnergy);
+            BaseMaxEnergy = _maxEnergy;
             _energy = Math.Min(_maxEnergy, Math.Max(0, energy));
         }
 
         public EnergyInfo ToInfo() => new EnergyInfo(_energy, _maxEnergy);
+
+        public bool SetMaxEnergy(int maximum)
+        {
+            var nextMaximum = Math.Max(0, maximum);
+            if (_maxEnergy == nextMaximum) return false;
+            _maxEnergy = nextMaximum;
+            _energy = Math.Min(_energy, _maxEnergy);
+            return true;
+        }
 
         public GainEnergyResult RecoverEnergy(int amount)
         {

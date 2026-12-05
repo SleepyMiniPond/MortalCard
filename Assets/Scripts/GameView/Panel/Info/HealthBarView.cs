@@ -21,7 +21,7 @@ namespace MortalGame.GameView
 
         public void SetHealth(int hp, int maxHp)
         {
-            _image.fillAmount = (float)hp / maxHp;
+            _image.fillAmount = maxHp > 0 ? (float)hp / maxHp : 0f;
             _hpText.text = hp.ToString();
             _maxHpText.text = maxHp.ToString();
         }
