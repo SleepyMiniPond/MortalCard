@@ -1,4 +1,5 @@
 using System;
+using MortalGame.GameModel;
 using Sirenix.OdinInspector;
 
 namespace MortalGame.GameData
@@ -11,11 +12,7 @@ namespace MortalGame.GameData
     [Serializable]
     public class MaxHealthPropertyCharacterBuffData : ICharacterBuffPropertyData
     {
-    }
-
-    [Serializable]
-    public class MaxEnergyPropertyCharacterBuffData : ICharacterBuffPropertyData
-    {
+        public IIntegerValue Value = new ConstInteger { Value = 0 };
     }
 
 }

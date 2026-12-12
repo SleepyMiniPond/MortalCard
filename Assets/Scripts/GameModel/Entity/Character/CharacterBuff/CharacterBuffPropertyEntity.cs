@@ -1,4 +1,5 @@
 using Rayark.Mast;
+using Optional;
 using MortalGame.GameData;
 using UnityEngine;
 
@@ -9,23 +10,19 @@ namespace MortalGame.GameModel
     {
         CharacterBuffProperty Property { get; }
 
-        int Eval(IGameplayModel gameWatcher, ITriggeredSource triggerSource);
+        Option<int> Eval(TriggerContext triggerContext);
     }
 
     public class MaxHealthPropertyCharacterBuffEntity : ICharacterBuffPropertyEntity
     {
         public CharacterBuffProperty Property => CharacterBuffProperty.MaxHealth;
 
-        public MaxHealthPropertyCharacterBuffEntity() { }
-        public int Eval(IGameplayModel gameWatcher, ITriggeredSource triggerSource) => 0;
-    }
+        private readonly IIntegerValue _value;
 
-    public class MaxEnergyPropertyCharacterBuffEntity : ICharacterBuffPropertyEntity
-    {
-        public CharacterBuffProperty Property => CharacterBuffProperty.MaxEnergy;
+        public MaxHealthPropertyCharacterBuffEntity(IIntegerValue value) => _value = value;
 
-        public MaxEnergyPropertyCharacterBuffEntity() { }
-        public int Eval(IGameplayModel gameWatcher, ITriggeredSource triggerSource) => 0;
+        public Option<int> Eval(TriggerContext triggerContext)
+            => _value.Eval(triggerContext with { Action = new CharacterBuffPropertyLookAction(this) });
     }
 
 }

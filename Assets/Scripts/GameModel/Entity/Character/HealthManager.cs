@@ -8,7 +8,9 @@ namespace MortalGame.GameModel
     {
         int Hp { get; }
         int MaxHp { get; }
+        int BaseMaxHp { get; }
         int Shield { get; }
+        bool SetMaxHp(int maximum);
         TakeDamageResult TakeDamage(int amount, GameContext context, DamageType damageType);
         GetHealResult GetHeal(int amount, GameContext context);
         GetShieldResult GetShield(int amount, GameContext context);
@@ -21,13 +23,25 @@ namespace MortalGame.GameModel
 
         public int Hp => _hp;
         public int MaxHp => _maxHp;
+        public int BaseMaxHp { get; }
         public int Shield => _shield;
 
         public HealthManager(int currentHealth, int maxHealth)
         {
             _maxHp = Math.Max(0, maxHealth);
+            BaseMaxHp = _maxHp;
             _hp = Math.Min(_maxHp, Math.Max(0, currentHealth));
             _shield = 0;
+        }
+
+        public bool SetMaxHp(int maximum)
+        {
+            var nextMaximum = Math.Max(0, maximum);
+            if (_maxHp == nextMaximum) return false;
+            _maxHp = nextMaximum;
+            _hp = Math.Min(_hp, _maxHp);
+            _shield = Math.Min(_shield, _maxHp);
+            return true;
         }
 
         public TakeDamageResult TakeDamage(int amount, GameContext context, DamageType damageType)

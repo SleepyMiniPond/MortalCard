@@ -108,49 +108,64 @@ namespace MortalGame.GameModel
         CardFormChangeCause Cause,
         CardInfo CardInfo) : IGameEvent;
 
+    public record CharacterHealthInfo(Guid CharacterIdentity, int Hp, int Shield, int MaxHp);
+
+    public record PlayerResourceInfo(
+        Faction Faction, EnergyInfo Energy, Guid MainCharacterIdentity,
+        IReadOnlyList<CharacterHealthInfo> Characters);
+
     public record GeneralUpdateEvent(
         IReadOnlyList<PlayerBuffInfo> PlayerBuffInfos,
         IReadOnlyList<CharacterBuffInfo> CharacterBuffInfos,
-        IReadOnlyList<CardInfo> CardInfos) : IGameEvent
+        IReadOnlyList<CardInfo> CardInfos,
+        Option<PlayerResourceInfo> Resources) : IGameEvent
     {
         public GeneralUpdateEvent(
             IEnumerable<PlayerBuffInfo> playerBuffInfos,
             IEnumerable<CharacterBuffInfo> characterBuffInfos,
-            IEnumerable<CardInfo> cardInfos)
+            IEnumerable<CardInfo> cardInfos,
+            Option<PlayerResourceInfo> resources)
             : this(playerBuffInfos.ToList(),
                 characterBuffInfos.ToList(),
-                cardInfos.ToList())
+                cardInfos.ToList(),
+                resources)
         { }
 
-        public GeneralUpdateEvent(IReadOnlyCollection<PlayerBuffInfo> playerBuffInfos)
+        public GeneralUpdateEvent(IReadOnlyCollection<PlayerBuffInfo> playerBuffInfos, Option<PlayerResourceInfo> resources)
             : this(playerBuffInfos.ToList(),
                 Array.Empty<CharacterBuffInfo>(),
-                Array.Empty<CardInfo>())
+                Array.Empty<CardInfo>(),
+                resources)
         { }
-        public GeneralUpdateEvent(IReadOnlyCollection<CharacterBuffInfo> characterBuffInfos)
+        public GeneralUpdateEvent(IReadOnlyCollection<CharacterBuffInfo> characterBuffInfos, Option<PlayerResourceInfo> resources)
             : this(Array.Empty<PlayerBuffInfo>(),
                 characterBuffInfos.ToList(),
-                Array.Empty<CardInfo>())
+                Array.Empty<CardInfo>(),
+                resources)
         { }
-        public GeneralUpdateEvent(IReadOnlyCollection<CardInfo> cardInfos)
+        public GeneralUpdateEvent(IReadOnlyCollection<CardInfo> cardInfos, Option<PlayerResourceInfo> resources)
             : this(Array.Empty<PlayerBuffInfo>(),
                 Array.Empty<CharacterBuffInfo>(),
-                cardInfos.ToList())
+                cardInfos.ToList(),
+                resources)
         { }
-        public GeneralUpdateEvent(PlayerBuffInfo playerBuffInfo)
+        public GeneralUpdateEvent(PlayerBuffInfo playerBuffInfo, Option<PlayerResourceInfo> resources)
             : this(new List<PlayerBuffInfo> { playerBuffInfo },
                   Array.Empty<CharacterBuffInfo>(),
-                  Array.Empty<CardInfo>())
+                  Array.Empty<CardInfo>(),
+                  resources)
         { }
-        public GeneralUpdateEvent(CharacterBuffInfo characterBuffInfo)
+        public GeneralUpdateEvent(CharacterBuffInfo characterBuffInfo, Option<PlayerResourceInfo> resources)
             : this(Array.Empty<PlayerBuffInfo>(),
                 new List<CharacterBuffInfo> { characterBuffInfo },
-                Array.Empty<CardInfo>())
+                Array.Empty<CardInfo>(),
+                resources)
         { }
-        public GeneralUpdateEvent(CardInfo cardInfo)
+        public GeneralUpdateEvent(CardInfo cardInfo, Option<PlayerResourceInfo> resources)
             : this(Array.Empty<PlayerBuffInfo>(),
                 Array.Empty<CharacterBuffInfo>(),
-                new List<CardInfo> { cardInfo })
+                new List<CardInfo> { cardInfo },
+                resources)
         { }
     }
 
