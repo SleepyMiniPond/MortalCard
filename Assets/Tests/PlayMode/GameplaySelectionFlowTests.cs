@@ -253,7 +253,7 @@ namespace MortalGame.Tests
                 s.Presenter.RecieveEvent(new UseCardCommand(s.Card.Identity, Option.None<ISelectionTarget>()));
                 await _Wait(() => s.Selection.RunCount == 1);
                 var rendered = s.View.RenderCount;
-                _AddEvent(s, new GeneralUpdateEvent(Array.Empty<CardInfo>()));
+                _AddEvent(s, new GeneralUpdateEvent(Array.Empty<CardInfo>(), Option.None<PlayerResourceInfo>()));
                 _AddEvent(s, new PlayerExecuteStartEvent(Faction.Ally, default, default, Option.Some(Guid.NewGuid())));
                 await _Wait(() => s.View.RenderCount > rendered);
                 Assert.That(_Pending(s.Presenter).Count, Is.EqualTo(1));
@@ -308,7 +308,7 @@ namespace MortalGame.Tests
                 s.Presenter.RecieveEvent(new UseCardCommand(s.Card.Identity, Option.None<ISelectionTarget>()));
                 await _Wait(() => s.Selection.RunCount == 1);
                 s.View.OnRender = () => throw new InvalidOperationException("測試畫面呈現失敗");
-                _AddEvent(s, new GeneralUpdateEvent(Array.Empty<CardInfo>()));
+                _AddEvent(s, new GeneralUpdateEvent(Array.Empty<CardInfo>(), Option.None<PlayerResourceInfo>()));
                 Exception failure = null;
                 try { await presenterTask; } catch (InvalidOperationException error) { failure = error; }
                 Assert.That(failure, Is.Not.Null);

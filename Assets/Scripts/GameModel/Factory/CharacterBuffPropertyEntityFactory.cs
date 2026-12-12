@@ -31,7 +31,7 @@ namespace MortalGame.GameModel
         {
             return new CharacterBuffPropertyEntityFactory(new ICharacterBuffPropertyEntityCreator[]
             {
-            new MaxHealthCreator(), new MaxEnergyCreator(),
+            new MaxHealthCreator(),
             });
         }
 
@@ -43,7 +43,6 @@ namespace MortalGame.GameModel
         }
 
         private sealed class MaxHealthCreator : ICharacterBuffPropertyEntityCreator { public Type DataType => typeof(MaxHealthPropertyCharacterBuffData); public ICharacterBuffPropertyEntity Create(ICharacterBuffPropertyData data) => new MaxHealthPropertyCharacterBuffEntity(((MaxHealthPropertyCharacterBuffData)data).Value); }
-        private sealed class MaxEnergyCreator : ICharacterBuffPropertyEntityCreator { public Type DataType => typeof(MaxEnergyPropertyCharacterBuffData); public ICharacterBuffPropertyEntity Create(ICharacterBuffPropertyData data) => new MaxEnergyPropertyCharacterBuffEntity(); }
     }
 
 }

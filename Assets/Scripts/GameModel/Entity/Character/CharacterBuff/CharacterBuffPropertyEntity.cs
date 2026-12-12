@@ -25,13 +25,4 @@ namespace MortalGame.GameModel
             => _value.Eval(triggerContext with { Action = new CharacterBuffPropertyLookAction(this) });
     }
 
-    public class MaxEnergyPropertyCharacterBuffEntity : ICharacterBuffPropertyEntity
-    {
-        public CharacterBuffProperty Property => CharacterBuffProperty.MaxEnergy;
-
-        public MaxEnergyPropertyCharacterBuffEntity() { }
-        // 舊資產的相容占位，不參與任何資源公式。
-        public Option<int> Eval(TriggerContext triggerContext) => 0.Some();
-    }
-
 }

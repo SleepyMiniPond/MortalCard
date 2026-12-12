@@ -20,7 +20,6 @@ namespace MortalGame.Tests
         }
 
         [TestCase(typeof(MaxHealthPropertyCharacterBuffData), typeof(MaxHealthPropertyCharacterBuffEntity))]
-        [TestCase(typeof(MaxEnergyPropertyCharacterBuffData), typeof(MaxEnergyPropertyCharacterBuffEntity))]
         public void CreateProperty_KnownDataType_ReturnsExpectedEntityType(Type dataType, Type expectedEntityType)
         {
             var data = (ICharacterBuffPropertyData)Activator.CreateInstance(dataType);

@@ -91,7 +91,7 @@ namespace MortalGame.Tests
             var support = built.Ally.Characters.Last();
             var data = new MaxHealthPropertyCharacterBuffData { Value = new ConstInteger { Value = 20 } };
             var property = built.ContextManager.CharacterBuffPropertyEntityFactory.Create(data);
-            var buff = _CharacterBuff(new[] { property, new MaxEnergyPropertyCharacterBuffEntity() });
+            var buff = _CharacterBuff(new[] { property });
             support.BuffManager.AddBuff(buff);
             _Observe(built);
             Assert.That(built.Ally.MainCharacter.MaxHealth, Is.EqualTo(130));

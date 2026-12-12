@@ -124,7 +124,6 @@ namespace MortalGame.GameData
         None = 0,
         EffectAttribute,
         MaxHealth,
-        MaxEnergy,
     }
 
     public enum SelectType

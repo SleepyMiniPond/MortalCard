@@ -104,7 +104,8 @@ namespace MortalGame.GameModel
             return new GeneralUpdateEvent(
                 updatedPlayerBuffInfos,
                 updatedCharacterBuffInfos,
-                updatedCardInfos.ToList()) { Resources = resources };
+                updatedCardInfos.ToList(),
+                resources);
         }
     }
 
