@@ -28,6 +28,8 @@ namespace MortalGame.Presentation.Abstractions
         void UpdateCardInfo(CardInfo cardInfo);
         void UpdatePlayerBuffInfo(PlayerBuffInfo playerBuffInfo);
         void UpdateCharacterBuffInfo(CharacterBuffInfo characterBuffInfo);
+        void RemovePlayerBuffInfo(Guid identity);
+        void RemoveCharacterBuffInfo(Guid identity);
 
         Option<CardInfo> GetCardInfoOrNone(Guid identity);
         Option<IReadOnlyReactiveProperty<CardInfo>> ObservableCardInfo(Guid identity);

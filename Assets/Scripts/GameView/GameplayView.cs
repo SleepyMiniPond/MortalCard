@@ -258,6 +258,9 @@ namespace MortalGame.GameView
                     case RemovePlayerBuffEvent removeBuffEvent:
                         _RemoveBuffView(removeBuffEvent);
                         break;
+                    case RemoveCharacterBuffEvent removeCharacterBuffEvent:
+                        _gameViewModel.RemoveCharacterBuffInfo(removeCharacterBuffEvent.Buff.Identity);
+                        break;
                     case ModifyPlayerBuffLevelEvent modifyBuffEvent:
                         _gameViewModel.UpdatePlayerBuffInfo(modifyBuffEvent.Buff);
                         break;
@@ -567,6 +570,7 @@ namespace MortalGame.GameView
                     _enemyInfoView.RemoveBuff(removeBuffEvent);
                     break;
             }
+            _gameViewModel.RemovePlayerBuffInfo(removeBuffEvent.Buff.Identity);
         }
     }
 }

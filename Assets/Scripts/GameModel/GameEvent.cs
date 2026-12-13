@@ -94,6 +94,7 @@ namespace MortalGame.GameModel
 
     public record AddPlayerBuffEvent(Faction Faction, PlayerBuffInfo Buff) : IGameEvent;
     public record RemovePlayerBuffEvent(Faction Faction, PlayerBuffInfo Buff) : IGameEvent;
+    public record RemoveCharacterBuffEvent(Faction Faction, Guid CharacterIdentity, CharacterBuffInfo Buff) : IGameEvent;
     public record ModifyPlayerBuffLevelEvent(Faction Faction, PlayerBuffInfo Buff) : IGameEvent;
 
     public record AddCardBuffEvent(Faction Faction, Guid CardIdentity) : IGameEvent;

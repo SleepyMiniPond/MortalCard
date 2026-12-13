@@ -7,6 +7,9 @@ using UnityEngine;
 
 namespace MortalGame.GameModel
 {
+    public sealed record CharacterBuffUpdateResult(
+        IReadOnlyList<ICharacterBuffEntity> Updated,
+        IReadOnlyList<ICharacterBuffEntity> Removed);
 
     public interface ICharacterBuffManager
     {
@@ -18,7 +21,7 @@ namespace MortalGame.GameModel
         AddCharacterBuffResult AddBuff(ICharacterBuffEntity newBuff);
         RemoveCharacterBuffResult RemoveBuff(ICharacterBuffEntity existBuff);
 
-        IEnumerable<ICharacterBuffEntity> Update(
+        CharacterBuffUpdateResult Update(
             TriggerContext triggerContext,
             ICharacterEntity character);
     }
@@ -72,10 +75,12 @@ namespace MortalGame.GameModel
             return new RemoveCharacterBuffResult(existBuff);
         }
 
-        public IEnumerable<ICharacterBuffEntity> Update(
+        public CharacterBuffUpdateResult Update(
             TriggerContext triggerContext,
             ICharacterEntity character)
         {
+            var updated = new List<ICharacterBuffEntity>();
+            var removed = new List<ICharacterBuffEntity>();
             foreach (var buff in _buffs.ToList())
             {
                 var isUpdated = false;
@@ -88,11 +93,17 @@ namespace MortalGame.GameModel
 
                 isUpdated |= buff.LifeTime.Update(updateCharacterBuffContext);
 
-                if (isUpdated)
+                if (buff.IsExpired())
                 {
-                    yield return buff;
+                    _buffs.Remove(buff);
+                    removed.Add(buff);
+                }
+                else if (isUpdated)
+                {
+                    updated.Add(buff);
                 }
             }
+            return new CharacterBuffUpdateResult(updated.ToArray(), removed.ToArray());
         }
     }
 
