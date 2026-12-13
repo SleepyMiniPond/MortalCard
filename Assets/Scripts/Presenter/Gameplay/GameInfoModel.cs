@@ -158,6 +158,24 @@ namespace MortalGame.Presenter
                 _characterBuffInfos[characterBuffInfo.Identity].Value = characterBuffInfo;
             }
         }
+        public void RemovePlayerBuffInfo(Guid identity)
+        {
+            if (_playerBuffInfos.TryGetValue(identity, out var info))
+            {
+                _playerBuffInfos.Remove(identity);
+                info.Dispose();
+            }
+        }
+
+        public void RemoveCharacterBuffInfo(Guid identity)
+        {
+            if (_characterBuffInfos.TryGetValue(identity, out var info))
+            {
+                _characterBuffInfos.Remove(identity);
+                info.Dispose();
+            }
+        }
+
         public void UpdateDispositionInfo(DispositionInfo dispositionInfo)
         {
             _dispositionInfo.Value = dispositionInfo;

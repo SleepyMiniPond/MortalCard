@@ -21,6 +21,10 @@ namespace MortalGame.GameModel
 
         private static CommandApplyResult _HandleAdd(TriggerContext context, AddPlayerBuffEffectCommand c)
         {
+            // 動態回合數可能為 0；不建立會在同一次觀察更新立即移除的 Buff 與新增事件。
+            if (c.NewBuff.IsExpired())
+                return CommandApplyResult.Empty;
+
             var playerTarget = new PlayerTarget(c.Target);
             var addResult = c.Target.BuffManager.AddBuff(c.NewBuff);
             var resultAction = new AddPlayerBuffResultAction(context.Action.Source, playerTarget, addResult);
@@ -31,6 +35,9 @@ namespace MortalGame.GameModel
 
         private static CommandApplyResult _HandleRemove(TriggerContext context, RemovePlayerBuffEffectCommand c)
         {
+            if (!c.Target.BuffManager.Buffs.Contains(c.ExistBuff))
+                return CommandApplyResult.Empty;
+
             var playerTarget = new PlayerTarget(c.Target);
             var removeResult = c.Target.BuffManager.RemoveBuff(c.ExistBuff);
             var resultAction = new RemovePlayerBuffResultAction(context.Action.Source, playerTarget, removeResult);
@@ -41,6 +48,9 @@ namespace MortalGame.GameModel
 
         private static CommandApplyResult _HandleModify(TriggerContext context, ModifyPlayerBuffLevelEffectCommand c)
         {
+            if (!c.Target.BuffManager.Buffs.Any(buff => buff.PlayerBuffDataId == c.BuffId))
+                return CommandApplyResult.Empty;
+
             var playerTarget = new PlayerTarget(c.Target);
             var modifyResult = c.Target.BuffManager.ModifyBuffLevel(c.BuffId, c.DeltaLevel);
             var resultAction = new ModifyPlayerBuffLevelResultAction(context.Action.Source, playerTarget, modifyResult);

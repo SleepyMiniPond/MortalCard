@@ -7,6 +7,10 @@ using UnityEngine;
 
 namespace MortalGame.GameModel
 {
+    public sealed record PlayerBuffUpdateResult(
+        IReadOnlyList<IPlayerBuffEntity> Updated,
+        IReadOnlyList<IPlayerBuffEntity> Removed,
+        bool HasChanges);
 
     public interface IPlayerBuffManager
     {
@@ -19,7 +23,7 @@ namespace MortalGame.GameModel
         RemovePlayerBuffResult RemoveBuff(
             IPlayerBuffEntity existBuff);
 
-        IEnumerable<IPlayerBuffEntity> Update(
+        PlayerBuffUpdateResult Update(
             TriggerContext triggerContext,
             IPlayerEntity player);
     }
@@ -27,6 +31,7 @@ namespace MortalGame.GameModel
     public class PlayerBuffManager : IPlayerBuffManager
     {
         private List<IPlayerBuffEntity> _buffs;
+        private bool _hasChanges;
 
         public IReadOnlyCollection<IPlayerBuffEntity> Buffs => _buffs;
 
@@ -44,6 +49,7 @@ namespace MortalGame.GameModel
                 if (existBuff.PlayerBuffDataId == buffId)
                 {
                     existBuff.AddLevel(level);
+                    _hasChanges = true;
                     return new ModifyPlayerBuffResult(
                         PlayerBuff: existBuff,
                         DeltaLevel: level,
@@ -63,20 +69,23 @@ namespace MortalGame.GameModel
             }
 
             _buffs.Add(newBuff);
+            _hasChanges = true;
             return new AddPlayerBuffResult(newBuff);
         }
 
         public RemovePlayerBuffResult RemoveBuff(IPlayerBuffEntity existBuff)
         {
-            _buffs.Remove(existBuff);
+            _hasChanges |= _buffs.Remove(existBuff);
 
             return new RemovePlayerBuffResult(existBuff);
         }
 
-        public IEnumerable<IPlayerBuffEntity> Update(
+        public PlayerBuffUpdateResult Update(
             TriggerContext triggerContext,
             IPlayerEntity player)
         {
+            var updated = new List<IPlayerBuffEntity>();
+            var removed = new List<IPlayerBuffEntity>();
             foreach (var buff in _buffs.ToList())
             {
                 var isUpdated = false;
@@ -90,11 +99,19 @@ namespace MortalGame.GameModel
 
                 isUpdated |= buff.LifeTime.Update(updateBuffTriggerContext);
 
-                if (isUpdated)
+                if (buff.IsExpired())
                 {
-                    yield return buff;
+                    _buffs.Remove(buff);
+                    removed.Add(buff);
+                }
+                else if (isUpdated)
+                {
+                    updated.Add(buff);
                 }
             }
+            var hasChanges = _hasChanges || updated.Count > 0 || removed.Count > 0;
+            _hasChanges = false;
+            return new PlayerBuffUpdateResult(updated.ToArray(), removed.ToArray(), hasChanges);
         }
     }
 

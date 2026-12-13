@@ -638,7 +638,7 @@ namespace MortalGame.GameModel
                 Triggered = new PlayerTrigger(_gameStatus.Enemy)
             });
 
-            return new List<IGameEvent> { allyEvt, enemyEvt };
+            return allyEvt.Concat(enemyEvt).ToArray();
         }
 
         public IEnumerable<IGameEvent> TriggerTiming(GameTiming timing, IActionSource actionSource)

@@ -20,7 +20,7 @@ namespace MortalGame.GameModel
         ICharacterEntity MainCharacter { get; }
 
         Option<CardPlayScope> TryBeginCardPlay(ICardEntity card);
-        IGameEvent Update(TriggerContext triggerContext);
+        IReadOnlyList<IGameEvent> Update(TriggerContext triggerContext);
     }
 
     public interface IPlayerDispositionEntity : IPlayerEntity
@@ -71,14 +71,17 @@ namespace MortalGame.GameModel
         public virtual Option<CardPlayScope> TryBeginCardPlay(ICardEntity card)
             => CardManager.TryPlayCard(card);
 
-        public IGameEvent Update(TriggerContext triggerContext)
+        public IReadOnlyList<IGameEvent> Update(TriggerContext triggerContext)
         {
-            var updatedPlayerBuffInfos = _buffManager
-                .Update(triggerContext, this)
+            var playerBuffUpdate = _buffManager.Update(triggerContext, this);
+            var characterBuffUpdates = _characters
+                .Select(character => (Character: character, Result: character.BuffManager.Update(triggerContext, character)))
+                .ToArray();
+            var updatedPlayerBuffInfos = playerBuffUpdate.Updated
                 .Select(buff => buff.ToInfo(triggerContext.Model)).ToList();
 
-            var updatedCharacterBuffInfos = _characters
-                .SelectMany(character => character.BuffManager.Update(triggerContext, character))
+            var updatedCharacterBuffInfos = characterBuffUpdates
+                .SelectMany(entry => entry.Result.Updated)
                 .Select(buff => buff.ToInfo(triggerContext.Model)).ToList();
 
             // 壽命與 Session 更新後先求出本方全部上限，再一次套用，避免角色間讀到半套新狀態。
@@ -98,14 +101,22 @@ namespace MortalGame.GameModel
                         character.CurrentHealth, character.CurrentShield, character.MaxHealth)).ToArray()).Some()
                 : Option.None<PlayerResourceInfo>();
 
-            var updatedCardInfos = _cardManager
-                .Update(triggerContext)
-                .Select(card => card.ToInfo(triggerContext.Model));
-            return new GeneralUpdateEvent(
+            var updatedCards = _cardManager.Update(triggerContext).ToList();
+            // 玩家 Buff 變動也會影響卡牌威力與費用，必須同步仍在反應牌區中的卡牌。
+            if (playerBuffUpdate.HasChanges)
+                updatedCards.AddRange(_cardManager.ReactionCards());
+
+            var events = new List<IGameEvent>();
+            events.AddRange(playerBuffUpdate.Removed.Select(buff =>
+                new RemovePlayerBuffEvent(Faction, buff.ToInfo(triggerContext.Model))));
+            events.AddRange(characterBuffUpdates.SelectMany(entry => entry.Result.Removed.Select(buff =>
+                new RemoveCharacterBuffEvent(Faction, entry.Character.Identity, buff.ToInfo(triggerContext.Model)))));
+            events.Add(new GeneralUpdateEvent(
                 updatedPlayerBuffInfos,
                 updatedCharacterBuffInfos,
-                updatedCardInfos.ToList(),
-                resources);
+                updatedCards.Distinct().Select(card => card.ToInfo(triggerContext.Model)).ToList(),
+                resources));
+            return events.ToArray();
         }
     }
 

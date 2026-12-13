@@ -47,6 +47,8 @@ namespace MortalGame.GameModel
     {
         public override EffectResult Execute(IEffectQueueContext queue)
         {
+            // 本次候選先固定；即使觀察 Action 時到期移除，最後一次反應與已排隊效果仍照常執行。
+            // 移除僅影響後續 Timing 的候選集合，不回頭取消既有工作。
             var snapshot = Manager.CreateTimingReactionSnapshot(Timing, Source);
             var events = new List<IGameEvent>(Manager.ObserveRootAction(snapshot.Action));
             var items = TimingDispatchPlanner.Create(Manager, snapshot).OrderedItems;

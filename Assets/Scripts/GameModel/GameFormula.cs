@@ -20,7 +20,6 @@ namespace MortalGame.GameModel
                 character.HealthManager.BaseMaxHp);
             foreach (var buff in character.BuffManager.Buffs)
             {
-                if (buff.IsExpired()) continue;
                 var propertyContext = context with { Triggered = new CharacterBuffTrigger(character, buff) };
                 foreach (var property in buff.Properties)
                 {
@@ -38,7 +37,6 @@ namespace MortalGame.GameModel
             var maximum = baseMaximum.Some();
             foreach (var buff in player.BuffManager.Buffs)
             {
-                if (buff.IsExpired()) continue;
                 var propertyContext = context with { Triggered = new PlayerBuffTrigger(player, buff) };
                 foreach (var property in buff.Properties)
                 {
